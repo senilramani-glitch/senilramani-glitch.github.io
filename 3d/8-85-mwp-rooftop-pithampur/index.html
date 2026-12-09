@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5B5492ZL');</script>
+<link rel="canonical" href="https://urjaconsultingengineers.com/3d/8-85-mwp-rooftop-pithampur/">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.85 MWp Rooftop Solar – Pithampur 3D</title>
+<meta name="claude:search" content="Interactive 3D model of an 8.85 MWp rooftop solar plant on the sheds of an automobile factory, drawn from satellite imagery. Orbit and zoom around the factory, see which roofs carry panels, colour panels by roof and click a panel block for details. Looks like a dark-panelled engineering viewer over a satellite-style site.">
+<style>
+/* VOICE: engineering model, calm and exact
+   IDEA: the factory as seen from a drone, every PV roof marked
+   PICTURE: the full 3D plant filling the screen, panels as overlays
+   COLOUR and TYPE: grey-green industrial estate ground, deep-blue modules, Urja orange #F16623 accent; Inter + JetBrains Mono
+   LAYOUT: full-bleed canvas, details card left, layers right, view bar bottom */
+:root{--panel:rgba(12,22,38,.9);--line:rgba(255,255,255,.14);--txt:#e9eef4;--mut:#9fb0c3;--acc:#F16623}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:#7d8467}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B5492ZL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><a href="/projects/" style="position:fixed;left:14px;bottom:14px;z-index:50;background:rgba(11,22,38,.9);color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;padding:10px 14px;border-radius:99px;text-decoration:none;border:1px solid rgba(255,255,255,.2)">← Urja Consulting Engineers</a>
+<style>
+#app{position:relative;width:100%;height:100%}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.panel{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#head{top:12px;left:12px;width:318px;max-height:calc(100% - 92px);display:flex;flex-direction:column}
+#head header{padding:14px 16px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.kick{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:.08em}
+h1{font-size:18px;line-height:1.25;margin:5px 0 3px;font-weight:700}
+.sub{font-size:12.5px;color:var(--mut)}
+.body{overflow:auto;padding:4px 16px 12px}
+.collapsed .body{display:none}
+h2{font-size:11px;color:var(--mut);margin:14px 0 6px;font-weight:700;letter-spacing:.06em}
+table.kv{width:100%;border-collapse:collapse;font-size:13px}
+table.kv td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+table.kv td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
+.note{font-size:11.5px;color:var(--mut);margin-top:10px;line-height:1.45}
+#layers{top:12px;right:12px;width:226px;max-height:calc(100% - 92px);display:flex;flex-direction:column}
+#layers header{padding:10px 14px;font-size:12px;font-weight:700;color:var(--mut);cursor:pointer;display:flex;justify-content:space-between}
+#layers .body{padding:0 14px 10px}
+label.l{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;cursor:pointer;user-select:none;min-height:28px}
+label.l input{accent-color:var(--acc);margin:0;width:16px;height:16px}
+.sw{width:14px;height:10px;border-radius:2px;flex:none;border:1px solid rgba(255,255,255,.25)}
+.sw.ln{height:3px;border:0;border-radius:0}
+#bar{left:12px;right:12px;margin:0 auto;width:fit-content;bottom:14px;display:flex;gap:4px;padding:5px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px)}
+button{font:inherit;font-size:13px;color:var(--txt);background:transparent;border:0;border-radius:8px;padding:9px 13px;cursor:pointer;white-space:nowrap;min-height:38px}
+button:hover{background:rgba(255,255,255,.1)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);color:#1b0d00;font-weight:700}
+.sep{width:1px;background:var(--line);margin:4px 3px}
+#info{left:12px;bottom:74px;width:260px;padding:12px 14px;display:none}
+#info h3{margin:0 0 6px;font-size:15px}
+#info .x{position:absolute;right:4px;top:2px;color:var(--mut);min-height:30px;padding:4px 10px}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:5px;background:rgba(12,22,38,.85);color:#fff;white-space:nowrap;border:1px solid rgba(255,255,255,.2)}
+.lb.big{font-size:13px;background:var(--acc);color:#1b0d00;border:0;padding:3px 10px}
+.lb.icr{background:rgba(255,255,255,.92);color:#0e1b2a;border:0;font-size:10.5px}
+#hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);font-size:12px;background:var(--panel);padding:6px 12px;border-radius:20px;border:1px solid var(--line);transition:opacity .6s}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:#1b1406;font-weight:600}
+@media (max-width:820px){#head{width:262px}#layers{width:180px}#hint{display:none}h1{font-size:16px}}
+@media (max-width:600px){#head{right:12px;width:auto;max-height:55%}#layers{top:auto;bottom:70px;right:8px;max-height:45%}#info{bottom:70px;left:8px;width:220px}#bar{left:8px;right:8px;width:auto;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;bottom:8px}}
+</style>
+<div id="app">
+  <div id="load">Building the 3D rooftop model…</div>
+  <canvas id="c" aria-label="3D model of the solar plant"></canvas>
+  <div id="labels"></div>
+  <div id="hint">Drag to orbit · scroll to zoom · right-drag to pan · click a panel block for details</div>
+
+    <div class="panel" id="head">
+    <header id="headT" title="Show or hide details">
+      <div class="kick">AS-BUILT FROM SATELLITE · URJA CONSULTING ENGINEERS</div>
+      <h1>8.85 MWp Rooftop Solar Plant</h1>
+      <div class="sub">Automobile factory, Pithampur, Madhya Pradesh · 22.6148° N, 75.6973° E</div>
+    </header>
+    <div class="body">
+      <h2>PLANT</h2>
+      <table class="kv">
+        <tr><td>DC capacity</td><td>8.85 MWp</td></tr>
+        <tr><td>Roofs with PV</td><td id="kRoofs">–</td></tr>
+        <tr><td>Roofs without PV</td><td id="kBare">–</td></tr>
+        <tr><td>PV roof area</td><td id="kArea">–</td></tr>
+        <tr><td>Module blocks</td><td id="kBlk">–</td></tr>
+        <tr><td>Modules (≈)</td><td id="kMod">–</td></tr>
+        <tr><td>Module rating (assumed)</td><td id="kWp">–</td></tr>
+        <tr><td>Mounting</td><td>Rails on metal-sheet roof</td></tr>
+        <tr><td>Tilt</td><td>Roof slope ≈ 8°, flush</td></tr><tr><td>Roof type</td><td>Multi-span metal sheet</td></tr>
+        <tr><td>Block layout</td><td>3 modules · walk gaps</td></tr>
+        <tr><td>Energy, year 1</td><td>≈ 12.8 GWh</td></tr>
+      </table>
+      <div class="note">Roof outlines and the roofs carrying panels are traced from satellite imagery of the site. Each block stands for a group of three modules as they appear from above. Module rating, inverters and cable routes are not visible from the sky, so they are shown as assumed; the energy figure is indicative at ≈ 1,450 kWh/kWp.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="layers">
+    <header id="layT"><span>LAYERS</span><span id="layI">▾</span></header>
+    <div class="body" id="layB"></div>
+  </div>
+
+  <div class="panel" id="info" role="dialog" aria-live="polite"><button class="x" id="infoX" aria-label="Close">✕</button><div id="infoB"></div></div>
+
+  <div class="panel" id="bar">
+    <button id="m3" class="on">3D view</button><button id="m2">2D plan</button><span class="sep"></span>
+    <button data-v="all">Overview</button><button data-v="n">North sheds</button><button data-v="m">Middle sheds</button><button data-v="s">South sheds</button><button data-v="close">Close-up</button><span class="sep"></span>
+    <button id="spin">Auto-rotate</button><button id="byicr">Colour by roof</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const load = $('#load');
+if (!window.THREE) { load.textContent = 'The 3D library could not load. Check the connection and reload.'; }
+else {
+// ---------- traced from satellite views (metres; x = east, z = south; origin 22.6120 N, 75.6978 E) ----------
+const M = 0.965; // metres per traced pixel
+const VIEW = { n: [-30.8, -332.4], m: [0, 0], s: [71.9, 354.6] };
+const P = (v, px, py) => [(px - 400) * M + VIEW[v][0], (py - 286) * M + VIEW[v][1]];
+const R = (v, x0, y0, x1, y1) => { const a = P(v, x0, y0), b = P(v, x1, y1); return [a[0], a[1], b[0], b[1]]; };
+const SHEDS = [
+  { n: 'Shed N1', g: 'n', r: R('n', 205, 150, 278, 410), pv: [R('n', 228, 150, 278, 410)] },
+  { n: 'Shed N2', g: 'n', r: R('n', 318, 155, 420, 410), pv: [R('n', 318, 155, 420, 410)] },
+  { n: 'Shed N3', g: 'n', r: R('n', 448, 160, 540, 425), pv: [R('n', 448, 310, 540, 425)] },
+  { n: 'Shed N4', g: 'n', r: R('n', 565, 160, 680, 415), pv: [R('n', 565, 160, 680, 415)] },
+  { n: 'Shed M1', g: 'm', r: R('m', 125, 155, 238, 385), pv: [] },
+  { n: 'Shed M2', g: 'm', r: R('m', 275, 160, 370, 375), pv: [] },
+  { n: 'Shed M3', g: 'm', r: R('m', 405, 160, 485, 375), pv: [R('m', 405, 160, 485, 375)] },
+  { n: 'Shed M4', g: 'm', r: R('m', 488, 165, 600, 455), pv: [R('m', 488, 165, 600, 455)] },
+  { n: 'Shed M5', g: 'm', r: R('m', 430, 400, 486, 455), pv: [] },
+  { n: 'Shed S1', g: 's', r: R('s', 362, 95, 420, 360), pv: [R('s', 362, 95, 412, 360)] },
+  { n: 'Shed S2', g: 's', r: R('s', 528, 100, 610, 365), pv: [R('s', 530, 190, 590, 365)] },
+  { n: 'Store', g: 's', r: R('s', 318, 395, 415, 435), pv: [] },
+  { n: 'Workshop', g: 'n', r: R('n', 300, 440, 420, 470), pv: [] },
+  { n: 'Admin', g: 'n', r: R('n', 440, 450, 520, 470), pv: [] }
+];
+let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9; SHEDS.forEach((s) => { minX = Math.min(minX, s.r[0]); maxX = Math.max(maxX, s.r[2]); minZ = Math.min(minZ, s.r[1]); maxZ = Math.max(maxZ, s.r[3]); });
+const CX = (minX + maxX) / 2, CZ = (minZ + maxZ) / 2;
+
+// ---------- multi-span roofs: bays of about 22 m with ridges running north-south ----------
+const PITCH_DEG = 8, TANP = Math.tan(PITCH_DEG * Math.PI / 180);
+SHEDS.forEach((s) => { const w = s.r[2] - s.r[0]; s.nb = /Shed/.test(s.n) ? Math.max(1, Math.round(w / 22)) : 1; s.bw = w / s.nb; s.rise = s.bw / 2 * TANP; s.h = /Shed/.test(s.n) ? 11 : 7; });
+const roofY = (s, x) => { const k = Math.min(s.nb - 1, Math.floor((x - s.r[0]) / s.bw)), c = s.r[0] + (k + .5) * s.bw; return s.h + s.rise * (1 - Math.abs(x - c) / (s.bw / 2)); };
+const roofTilt = (s, x) => { const k = Math.min(s.nb - 1, Math.floor((x - s.r[0]) / s.bw)), c = s.r[0] + (k + .5) * s.bw; return x < c ? Math.atan(TANP) : -Math.atan(TANP); };
+// ---------- PV blocks: rows of modules on every slope, gaps at ridges, gutters and walkways ----------
+const BW = 3.4, BD = 2.2, GX = .35, PZ = 2.55, MOD = 3;
+const blocks = [];
+SHEDS.forEach((s, si) => s.pv.forEach(([x0, z0, x1, z1]) => {
+  for (let k = 0; k < s.nb; k++) { const bx0 = s.r[0] + k * s.bw, c = bx0 + s.bw / 2;
+    [[bx0 + .7, c - .6], [c + .6, bx0 + s.bw - .7]].forEach(([a, b]) => { a = Math.max(a, x0 + .5); b = Math.min(b, x1 - .5); if (b - a < BW) return;
+      const n = Math.floor((b - a + GX) / (BW + GX)), off = a + ((b - a) - (n * BW + (n - 1) * GX)) / 2;
+      for (let z = z0 + 2, row = 0; z + BD < z1 - 2; z += PZ, row++) { if (row % 10 === 9) { z += 1.2; continue; }
+        for (let i = 0; i < n; i++) blocks.push({ s: si, x: off + i * (BW + GX) + BW / 2, z: z + BD / 2 }); } }); }
+}));
+const used = blocks, nMod = used.length * MOD;
+const WP = Math.round(8850000 / nMod / 5) * 5;
+const pvRoofs = SHEDS.filter((s) => s.pv.length).length;
+const pvArea = SHEDS.reduce((a, s) => a + s.pv.reduce((b, r) => b + (r[2] - r[0]) * (r[3] - r[1]), 0), 0);
+$('#kRoofs').textContent = pvRoofs; $('#kBare').textContent = SHEDS.filter((s) => !s.pv.length && /Shed/.test(s.n)).length;
+$('#kArea').textContent = (pvArea / 10000).toFixed(1) + ' ha';
+$('#kBlk').textContent = used.length.toLocaleString('en-IN'); $('#kMod').textContent = nMod.toLocaleString('en-IN');
+$('#kWp').textContent = '≈ ' + WP + ' Wp';
+
+// ---------- scene ----------
+const canvas = $('#c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xcfe0ee); scene.fog = new THREE.Fog(0xcfe0ee, 1800, 4200);
+const cam = new THREE.PerspectiveCamera(40, 1, .5, 9000);
+const ctl = new THREE.OrbitControls(cam, canvas);
+ctl.enableDamping = true; ctl.dampingFactor = .08; ctl.maxPolarAngle = Math.PI / 2 - .04; ctl.minDistance = 15; ctl.maxDistance = 3000; ctl.autoRotateSpeed = .5;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6b6b55, 0.6));
+const sun = new THREE.DirectionalLight(0xfff1d6, 0.7); sun.position.set(CX - 500, 700, CZ + 380); sun.target.position.set(CX, 0, CZ); scene.add(sun.target); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); Object.assign(sun.shadow.camera, { left: -750, right: 750, top: 750, bottom: -750, near: 10, far: 2500 }); sun.shadow.bias = -.0015; sun.shadow.normalBias = .4; scene.add(sun);
+const G = {}; const grp = (k) => { const g = new THREE.Group(); scene.add(g); G[k] = g; return g; };
+const boxM = (c) => new THREE.MeshLambertMaterial({ color: c });
+
+const tex = (() => { const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d');
+  x.fillStyle = '#7f8669'; x.fillRect(0, 0, S, S);
+  for (let i = 0; i < 12000; i++) { const g = 90 + Math.random() * 60; x.fillStyle = `rgba(${g},${g + 10},${g - 25},.25)`; x.fillRect(Math.random() * S, Math.random() * S, 3, 3); }
+  for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(150,135,100,.25)'; x.beginPath(); x.ellipse(Math.random() * S, Math.random() * S, 20 + Math.random() * 40, 10 + Math.random() * 25, Math.random() * 3, 0, 7); x.fill(); }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(30, 30); return t; })();
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), new THREE.MeshLambertMaterial({ map: tex }));
+ground.rotation.x = -Math.PI / 2; ground.position.set(CX, 0, CZ); ground.receiveShadow = true; scene.add(ground);
+const flat = (x0, z0, x1, z1, c, y, g) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), boxM(c)); m.receiveShadow = true; m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); g.add(m); return m; };
+
+// site: paved yards, internal roads, main road on the north
+const gR = grp('roads');
+flat(minX - 30, minZ - 25, maxX + 40, maxZ + 30, 0x9c9a90, .05, gR);
+const nTop = P('n', 0, 45)[1];
+flat(minX - 900, nTop - 12, maxX + 900, nTop + 12, 0x55575a, .08, gR);
+[[P('n', 300, 0)[0] - 8, 'v'], [P('n', 435, 0)[0], 'v'], [P('n', 552, 0)[0], 'v'], [P('n', 700, 0)[0], 'v']].forEach(([x]) => flat(x - 5, minZ - 20, x + 5, maxZ + 20, 0x77777a, .1, gR));
+[P('n', 0, 140)[1], P('n', 0, 430)[1], P('m', 0, 395)[1], P('s', 0, 380)[1]].forEach((z) => flat(minX - 40, z - 4, maxX + 40, z + 4, 0x77777a, .1, gR));
+// parked cars and trucks in yards
+const gV = grp('green');
+const carG = new THREE.BoxGeometry(4.5, 1.6, 2), carCols = [0xf8fafc, 0xe2e8f0, 0x94a3b8, 0xfacc15, 0x1e293b];
+for (let i = 0; i < 260; i++) { const px = P('n', 320 + (i % 26) * 12, 65 + Math.floor(i / 26) * 6); const c = new THREE.Mesh(carG, boxM(carCols[i % 5])); c.position.set(px[0], .8, px[1]); c.rotation.y = Math.PI / 2; gV.add(c); }
+// green belt forest to the west and south-west
+const trunk = new THREE.CylinderGeometry(.3, .45, 4, 6), crown = new THREE.SphereGeometry(4, 9, 7), trM = boxM(0x5b4630), crM = [boxM(0x3f5f2a), boxM(0x4d6b2b), boxM(0x36532a)];
+let seed = 885; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const tree = (x, z, s) => { const t = new THREE.Mesh(trunk, trM); t.position.set(x, 2, z); gV.add(t); const c = new THREE.Mesh(crown, crM[Math.floor(rnd() * 3)]); c.position.set(x, 5.5 * s, z); c.scale.set(s, .8 * s, s); gV.add(c); };
+const inShed = (x, z) => SHEDS.some((s) => x > s.r[0] - 8 && x < s.r[2] + 8 && z > s.r[1] - 8 && z < s.r[3] + 8);
+for (let i = 0; i < 1400; i++) { const x = minX - 420 + rnd() * 380, z = minZ - 40 + rnd() * (maxZ - minZ + 200); tree(x, z, .9 + rnd() * .6); }
+for (let i = 0; i < 500; i++) { const a = P('m', 60 + rnd() * 330, 400 + rnd() * 170); if (!inShed(a[0], a[1])) tree(a[0], a[1], .9 + rnd() * .5); }
+for (let i = 0; i < 260; i++) { const x = minX + rnd() * (maxX - minX), z = minZ + rnd() * (maxZ - minZ); if (!inShed(x, z)) tree(x, z, .6 + rnd() * .4); }
+// neighbouring factories, plain grey boxes
+const gN = grp('nbr');
+[[maxX + 90, minZ + 60, 120, 90], [maxX + 120, CZ, 160, 140], [maxX + 80, maxZ - 80, 110, 160], [CX - 60, maxZ + 160, 180, 90], [CX + 220, minZ - 120, 140, 60]].forEach(([x, z, w, d]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, 10, d), boxM(0xb9bcc2)); b.position.set(x, 5, z); b.castShadow = b.receiveShadow = true; gN.add(b); });
+
+// ---------- sheds: walls, multi-span roofs, skylights and ventilators ----------
+const gS = grp('sheds');
+const wallM = boxM(0xe4e0d6), bandM = boxM(0x2f5d9a), doorM = boxM(0x8f969e), skyM = new THREE.MeshLambertMaterial({ color: 0xeef6fb, transparent: true, opacity: .85 }), ventM = boxM(0xc9ced4), gutM = boxM(0x8a9096);
+const sheet = (() => { const cv = document.createElement('canvas'); cv.width = 8; cv.height = 64; const x = cv.getContext('2d'); x.fillStyle = '#bcc1c6'; x.fillRect(0, 0, 8, 64); x.fillStyle = '#a9aeb4'; for (let i = 0; i < 64; i += 4) x.fillRect(0, i, 8, 1.6); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+SHEDS.forEach((s) => { const [x0, z0, x1, z1] = s.r, w = x1 - x0, d = z1 - z0, h = s.h, big = /Shed/.test(s.n);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), wallM); wall.position.set((x0 + x1) / 2, h / 2, (z0 + z1) / 2); wall.castShadow = wall.receiveShadow = true; gS.add(wall);
+  if (big) { const band = new THREE.Mesh(new THREE.BoxGeometry(w + .2, 1.2, d + .2), bandM); band.position.set((x0 + x1) / 2, h - 1.2, (z0 + z1) / 2); gS.add(band);
+    for (let z = z0 + 20; z < z1 - 10; z += 45) [x0 - .1, x1 + .1].forEach((x) => { const dr = new THREE.Mesh(new THREE.BoxGeometry(.3, 6, 7), doorM); dr.position.set(x, 3, z); gS.add(dr); });
+    [z0 - .1, z1 + .1].forEach((z) => { const dr = new THREE.Mesh(new THREE.BoxGeometry(8, 6.5, .3), doorM); dr.position.set((x0 + x1) / 2, 3.25, z); gS.add(dr); }); }
+  for (let k = 0; k < s.nb; k++) { const bx0 = x0 + k * s.bw;
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(s.bw / 2, s.rise); sh.lineTo(s.bw, 0); sh.lineTo(0, 0);
+    const t = sheet.clone(); t.needsUpdate = true; t.repeat.set(1, d / 4);
+    const roof = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: false }), new THREE.MeshLambertMaterial({ map: t })); roof.position.set(bx0, h, z0); roof.castShadow = roof.receiveShadow = true; gS.add(roof);
+    if (k > 0) { const gu = new THREE.Mesh(new THREE.BoxGeometry(.6, .3, d), gutM); gu.position.set(bx0, h + .15, (z0 + z1) / 2); gS.add(gu); }
+    if (big && !s.pv.some((r) => bx0 + s.bw / 2 > r[0] && bx0 + s.bw / 2 < r[2])) { // plain bay: skylights and ridge ventilators
+      for (let z = z0 + 6; z < z1 - 6; z += 9) { const sk = new THREE.Mesh(new THREE.BoxGeometry(1.4, .05, 4.5), skyM); sk.position.set(bx0 + s.bw * .3, h + s.rise * .6 + .06, z); sk.rotation.z = Math.atan(TANP); gS.add(sk); }
+      for (let z = z0 + 8; z < z1 - 4; z += 14) { const v = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, 1, 10), ventM); v.position.set(bx0 + s.bw / 2, h + s.rise + .5, z); gS.add(v); } } }
+});
+
+// ---------- PV blocks ----------
+const gT = grp('pv');
+const inst = new THREE.InstancedMesh(new THREE.BoxGeometry(BW, .07, BD), boxM(0xffffff), used.length);
+const frames = new THREE.InstancedMesh(new THREE.BoxGeometry(BW + .1, .04, BD + .1), boxM(0xc7ccd2), used.length);
+const dmy = new THREE.Object3D(); const BASE = new THREE.Color(0x1b2753);
+used.forEach((b, i) => { const s = SHEDS[b.s], y = roofY(s, b.x), tz = roofTilt(s, b.x);
+  dmy.position.set(b.x, y + .22, b.z); dmy.rotation.set(0, 0, tz); dmy.updateMatrix(); inst.setMatrixAt(i, dmy.matrix); inst.setColorAt(i, BASE);
+  dmy.position.set(b.x, y + .16, b.z); dmy.updateMatrix(); frames.setMatrixAt(i, dmy.matrix); });
+gT.add(frames); gT.add(inst);
+const pal = SHEDS.map((_, i) => new THREE.Color().setHSL((i * 0.17) % 1, .65, .52));
+let byRoof = false;
+const paint = () => { used.forEach((b, i) => inst.setColorAt(i, byRoof ? pal[b.s] : BASE)); inst.instanceColor.needsUpdate = true; };
+
+// ---------- inverters along the shed walls, cable trays, LT room ----------
+const gI = grp('inv'), gC = grp('cables');
+const invG = new THREE.BoxGeometry(.8, 1.1, .35), invM = boxM(0xf4f6f8), trayM = new THREE.LineBasicMaterial({ color: 0xF16623 });
+SHEDS.forEach((s) => { if (!s.pv.length) return; const [x0, z0, x1, z1] = s.r; for (let z = z0 + 12; z < z1 - 8; z += 18) { const v = new THREE.Mesh(invG, invM); v.position.set(x1 + .6, 1.6, z); gI.add(v); }
+  gC.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x1 - .5, s.h + .4, z0 + 2), new THREE.Vector3(x1 - .5, s.h + .4, z1 - 2), new THREE.Vector3(x1 + 1, 1.2, z1 - 2)]), trayM)); });
+const lt = P('n', 700, 300); const room = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 10), boxM(0xf1f1ec)); room.position.set(lt[0], 2.5, lt[1]); gI.add(room);
+
+// ---------- labels ----------
+const LB = SHEDS.filter((s) => /Shed/.test(s.n)).map((s) => ({ t: s.n + (s.pv.length ? ' · PV' : ' · no PV'), x: (s.r[0] + s.r[2]) / 2, y: s.h + 9, z: (s.r[1] + s.r[3]) / 2, c: s.pv.length ? 'big' : '' }))
+  .concat([{ t: 'Rau – Pithampur Road', x: CX, y: 3, z: nTop }, { t: 'Green belt', x: minX - 230, y: 14, z: CZ }, { t: 'LT room · plant connection (assumed)', x: lt[0], y: 8, z: lt[1] }]);
+const lbBox = $('#labels');
+LB.forEach((l) => { l.el = document.createElement('div'); l.el.className = 'lb ' + (l.c || ''); l.el.textContent = l.t; lbBox.appendChild(l.el); });
+const v3 = new THREE.Vector3();
+const placeLabels = () => { const w = canvas.clientWidth, h = canvas.clientHeight; LB.forEach((l) => { v3.set(l.x, l.y, l.z).project(cam); const vis = v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1; l.el.style.display = vis ? '' : 'none'; if (vis) { l.el.style.left = ((v3.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - v3.y) / 2 * h) + 'px'; } }); };
+
+// ---------- layers ----------
+const LAY = [['pv', 'PV module blocks', '#1a2a5e'], ['sheds', 'Factory sheds', '#b9bdc2'], ['inv', 'Inverters & LT room (assumed)', '#f4f6f8'], ['cables', 'Cable trays (assumed)', '#F16623', 1], ['roads', 'Roads & yards', '#77777a'], ['green', 'Trees & vehicles', '#4d6b2b'], ['nbr', 'Neighbouring units', '#b9bcc2'], ['lbl', 'Labels', '#ffffff']];
+$('#layB').innerHTML = LAY.map(([k, n, c, l]) => `<label class="l"><input type="checkbox" data-k="${k}" checked><span class="sw ${l ? 'ln' : ''}" style="background:${c}"></span>${n}</label>`).join('');
+$('#layB').addEventListener('change', (e) => { const k = e.target.dataset.k; if (k === 'lbl') lbBox.style.display = e.target.checked ? '' : 'none'; else if (G[k]) G[k].visible = e.target.checked; });
+$('#layT').onclick = () => { $('#layers').classList.toggle('collapsed'); $('#layI').textContent = $('#layers').classList.contains('collapsed') ? '▸' : '▾'; };
+$('#headT').onclick = () => $('#head').classList.toggle('collapsed');
+
+// ---------- views ----------
+let fly = null;
+const go = (px, py, pz, tx, tz) => { fly = { p0: cam.position.clone(), t0: ctl.target.clone(), p1: new THREE.Vector3(px, py, pz), t1: new THREE.Vector3(tx, 0, tz), s: performance.now() }; };
+const ctr = (g) => { const L = SHEDS.filter((s) => s.g === g); return [(Math.min(...L.map((s) => s.r[0])) + Math.max(...L.map((s) => s.r[2]))) / 2, (Math.min(...L.map((s) => s.r[1])) + Math.max(...L.map((s) => s.r[3]))) / 2]; };
+const V = { all: () => go(CX - 520, 620, CZ + 820, CX - 60, CZ), n: () => { const [x, z] = ctr('n'); go(x - 260, 240, z + 380, x, z); }, m: () => { const [x, z] = ctr('m'); go(x - 260, 240, z + 360, x, z); }, s: () => { const [x, z] = ctr('s'); go(x - 240, 220, z + 340, x, z); },
+  close: () => { const s = SHEDS[1]; const x = (s.r[0] + s.r[2]) / 2, z = (s.r[1] + s.r[3]) / 2; go(x - 45, 45, z + 60, x, z); } };
+let mode2d = false;
+const set2d = (on) => { mode2d = on; $('#m2').classList.toggle('on', on); $('#m3').classList.toggle('on', !on); ctl.enableRotate = !on; ctl.autoRotate = false; $('#spin').classList.remove('on'); ctl.mouseButtons.LEFT = on ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE; if (on) go(CX, 1300, CZ + 1, CX, CZ); else V.all(); };
+$('#m2').onclick = () => set2d(true); $('#m3').onclick = () => set2d(false);
+document.querySelectorAll('[data-v]').forEach((b) => b.onclick = () => { if (mode2d) set2d(false); V[b.dataset.v](); });
+$('#spin').onclick = (e) => { ctl.autoRotate = !ctl.autoRotate; e.target.classList.toggle('on', ctl.autoRotate); };
+$('#byicr').onclick = (e) => { byRoof = !byRoof; e.target.classList.toggle('on', byRoof); paint(); };
+
+// ---------- click a block ----------
+const perShed = SHEDS.map((_, i) => used.filter((b) => b.s === i).length);
+const ray = new THREE.Raycaster(), mp = new THREE.Vector2(); let down = null;
+canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+canvas.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+  const r = canvas.getBoundingClientRect(); mp.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(mp, cam); const hit = ray.intersectObject(inst)[0]; if (!hit) return; const b = used[hit.instanceId], s = SHEDS[b.s], n = perShed[b.s];
+  $('#infoB').innerHTML = `<h3>${s.n}</h3><table class="kv"><tr><td>Blocks on this roof</td><td>${n.toLocaleString('en-IN')}</td></tr><tr><td>Modules (≈)</td><td>${(n * MOD).toLocaleString('en-IN')}</td></tr><tr><td>Capacity (≈)</td><td>${(n * MOD * WP / 1e6).toFixed(2)} MWp</td></tr><tr><td>Roof size</td><td>${Math.round(s.r[2] - s.r[0])} × ${Math.round(s.r[3] - s.r[1])} m</td></tr></table>`;
+  $('#info').style.display = 'block'; });
+$('#infoX').onclick = () => { $('#info').style.display = 'none'; };
+
+// ---------- run ----------
+const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+new ResizeObserver(size).observe(canvas); size();
+cam.position.set(CX - 520, 620, CZ + 820); ctl.target.set(CX - 60, 0, CZ); ctl.update();
+load.remove(); setTimeout(() => { $('#hint').style.opacity = 0; }, 6000);
+const loop = (t) => {
+  if (fly) { const k = Math.min(1, (t - fly.s) / 1400), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; cam.position.lerpVectors(fly.p0, fly.p1, e); ctl.target.lerpVectors(fly.t0, fly.t1, e); if (k >= 1) fly = null; }
+  ctl.update(); renderer.render(scene, cam); placeLabels(); requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

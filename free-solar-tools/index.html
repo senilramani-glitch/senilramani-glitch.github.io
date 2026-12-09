@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5B5492ZL');</script>
+<title>Free Solar Tools – Pitch & Shadow Calculator, Cable Sizing | Urja</title>
+<meta name="description" content="Free solar design tools: row pitch and shadow calculator, rooftop quick design, generation estimate, DC/AC cable sizing and light bill analysis. No login.">
+<link rel="canonical" href="https://urjaconsultingengineers.com/free-solar-tools/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Urja Consulting Engineers">
+<meta property="og:title" content="Free Solar Tools – Pitch & Shadow Calculator, Cable Sizing | Urja">
+<meta property="og:description" content="Free solar design tools: row pitch and shadow calculator, rooftop quick design, generation estimate, DC/AC cable sizing and light bill analysis. No login.">
+<meta property="og:url" content="https://urjaconsultingengineers.com/free-solar-tools/">
+<meta property="og:image" content="https://urjaconsultingengineers.com/assets/img/18a9c12b7ae222e7f99bea8690a20bf1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<style>
+@media (max-width: 760px) {
+  header > div { flex-wrap: nowrap !important; padding: 10px 14px !important; gap: 12px !important; }
+  header > div > a > span { display: none !important; }
+  header nav { flex-wrap: nowrap !important; overflow-x: auto; gap: 18px !important; font-size: 14px !important; scrollbar-width: none; }
+  header nav::-webkit-scrollbar { display: none; }
+  header nav a { white-space: nowrap; flex: 0 0 auto; }
+  header nav .btn { padding: 9px 14px !important; }
+  h1 { font-size: 44px !important; line-height: 1.04 !important; }
+  h2 { font-size: 32px !important; line-height: 1.1 !important; }
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+<style>
+body{margin:0;background:#050B16}
+a{color:#F16623}a:hover{color:#FFC371}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif}
+input,button{font:inherit}
+.mono{font-family:'JetBrains Mono',monospace}
+.glass{background:rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.16);border-radius:18px}
+.btn{transition:transform .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}.in{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.flow{stroke-dasharray:6 8;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-28}}.glow{transform-box:fill-box;transform-origin:center;animation:glow 4s ease-in-out infinite}@keyframes glow{50%{opacity:.55;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5B5492ZL" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="dc-root">
+<div id="top" style="font-family: Inter, sans-serif; color: rgb(232, 238, 247); line-height: 1.55; min-height: 100vh; background: radial-gradient(900px 520px at 80% 0%, rgba(241, 102, 35, 0.18), transparent), radial-gradient(800px 500px at 0% 40%, rgba(47, 127, 214, 0.2), transparent), rgb(5, 11, 22);">
+
+<header style="position: sticky; top: 0px; z-index: 30; background: rgba(5, 11, 22, 0.75); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+<div style="max-width: 1320px; margin: 0px auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;">
+<a href="/" style="display: flex; align-items: center; gap: 12px; color: rgb(255, 255, 255); text-decoration: none;">
+<img src="/assets/img/c8fa4683a58899d8b031c57c043665e6.png" alt="Urja Consulting Engineers logo" style="width: 44px; height: 44px; border-radius: 10px; background: rgb(255, 255, 255); display: block;">
+<span style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: 17px;">Urja Consulting Engineers</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px;">
+<a href="/" style="color: rgb(213, 222, 234); text-decoration: none;">Home</a>
+<a href="/about-us/" style="color: rgb(213, 222, 234); text-decoration: none;">About us</a>
+<a href="/service/" style="color: rgb(213, 222, 234); text-decoration: none;">Service</a>
+<a href="/projects/" style="color: rgb(213, 222, 234); text-decoration: none;">Projects</a>
+<a href="#top" aria-current="page" style="color: rgb(255, 255, 255); font-weight: 600; text-decoration: none; border-bottom: 2px solid rgb(241, 102, 35); padding-bottom: 2px;">Free Tool</a>
+<a class="btn" href="/#contact" style="background: rgb(241, 102, 35); color: rgb(11, 31, 58); font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 99px;">Start Project</a>
+</nav>
+</div>
+</header>
+
+<div style="max-width: 1320px; margin: 0px auto; padding: 56px 24px 80px;">
+<p class="mono in" style="margin: 0px 0px 14px; font-size: 13px; color: rgb(241, 102, 35); letter-spacing: 0.14em;">FREE FOR EVERYONE · NO LOGIN</p>
+<h1 class="in" style="margin: 0px; font-size: 76px; line-height: 0.98; letter-spacing: -0.03em; color: rgb(255, 255, 255); max-width: 900px;">Solar engineering tools.</h1>
+
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px;">
+<button type="button" role="tab" aria-selected="true" class="btn" style="min-height: 48px; padding: 10px 22px; border-radius: 99px; cursor: pointer; font-weight: 600; border: 1px solid rgb(241, 102, 35); background: rgb(241, 102, 35); color: rgb(11, 31, 58);">Rooftop quick design</button><button type="button" role="tab" aria-selected="false" class="btn" style="min-height: 48px; padding: 10px 22px; border-radius: 99px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">Generation estimate</button><button type="button" role="tab" aria-selected="false" class="btn" style="min-height: 48px; padding: 10px 22px; border-radius: 99px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">DC cable sizing</button><button type="button" role="tab" aria-selected="false" class="btn" style="min-height: 48px; padding: 10px 22px; border-radius: 99px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">AC cable sizing</button><button type="button" role="tab" aria-selected="false" class="btn" style="min-height: 48px; padding: 10px 22px; border-radius: 99px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">Light bill analysis</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px;">
+<div class="glass" style="flex: 1 1 420px; min-width: 0px; padding: 30px;">
+<h2 style="margin: 0px 0px 6px; font-size: 30px; color: rgb(255, 255, 255);">Rooftop quick design</h2>
+<p style="margin: 0px 0px 22px; color: rgb(197, 208, 223);">How many modules fit on a flat roof?</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Roof length (E–W)<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Roof width (N–S)<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Edge setback<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Module length<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Module width<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Module rating<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">Wp</span></span></label><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: rgb(213, 222, 234);">Gap between rows<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" style="flex: 1 1 0%; min-width: 0px; padding: 13px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 17px; font-weight: 600; outline-offset: 2px;"><span class="mono" style="padding: 0px 12px; font-size: 12px; color: rgb(169, 184, 204);">m</span></span></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;">
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 8px 18px; border-radius: 10px; cursor: pointer; border: 1px solid rgb(255, 255, 255); background: rgb(255, 255, 255); color: rgb(11, 31, 58); font-weight: 600;">Portrait</button><button type="button" aria-pressed="false" style="min-height: 44px; padding: 8px 18px; border-radius: 10px; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255); font-weight: 600;">Landscape</button>
+</div>
+<p class="mono" style="margin: 22px 0px 0px; font-size: 12px; color: rgb(169, 184, 204);">Flat rectangular roof, no obstacles or shadow study. Set the row gap from your tilt and shading rule.</p>
+</div>
+
+<div class="glass" style="flex: 1 1 420px; min-width: 0px; padding: 30px;">
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234);">ROOF CAPACITY</div>
+<div style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-size: 84px; font-weight: 700; line-height: 1; color: rgb(241, 102, 35); letter-spacing: -0.03em; margin-top: 6px; overflow-wrap: anywhere;">66<span style="font-size: 24px; color: rgb(255, 255, 255); letter-spacing: 0px;"> kWp</span></div>
+
+<div style="margin-top: 18px;">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0px; border-top: 1px solid rgba(255, 255, 255, 0.16);"><span style="color: rgb(213, 222, 234);">Modules</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">120</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0px; border-top: 1px solid rgba(255, 255, 255, 0.16);"><span style="color: rgb(213, 222, 234);">Layout</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">5 rows × 24 modules</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0px; border-top: 1px solid rgba(255, 255, 255, 0.16);"><span style="color: rgb(213, 222, 234);">Usable area after setback</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">448 m²</span></div><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0px; border-top: 1px solid rgba(255, 255, 255, 0.16);"><span style="color: rgb(213, 222, 234);">Roof area</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">540 m²</span></div>
+</div>
+
+<svg viewBox="0 0 600 400" role="img" aria-label="Plan of the roof with module rows" style="width: 100%; height: auto; display: block; margin-top: 18px; background: rgba(0, 0, 0, 0.35); border-radius: 12px;"><rect x="20" y="32" width="560" height="336" fill="#0E2444" stroke="#6FD3FF" stroke-width="2"></rect><rect x="38.66666666666667" y="50.66666666666667" width="522.6666666666667" height="298.6666666666667" fill="none" stroke="#FF7A6B" stroke-dasharray="6 5"></rect><path d="M38.7 50.7h21.2v42.5h-21.2zM60.2 50.7h21.2v42.5h-21.2zM81.7 50.7h21.2v42.5h-21.2zM103.3 50.7h21.2v42.5h-21.2zM124.8 50.7h21.2v42.5h-21.2zM146.4 50.7h21.2v42.5h-21.2zM167.9 50.7h21.2v42.5h-21.2zM189.5 50.7h21.2v42.5h-21.2zM211.0 50.7h21.2v42.5h-21.2zM232.5 50.7h21.2v42.5h-21.2zM254.1 50.7h21.2v42.5h-21.2zM275.6 50.7h21.2v42.5h-21.2zM297.2 50.7h21.2v42.5h-21.2zM318.7 50.7h21.2v42.5h-21.2zM340.2 50.7h21.2v42.5h-21.2zM361.8 50.7h21.2v42.5h-21.2zM383.3 50.7h21.2v42.5h-21.2zM404.9 50.7h21.2v42.5h-21.2zM426.4 50.7h21.2v42.5h-21.2zM448.0 50.7h21.2v42.5h-21.2zM469.5 50.7h21.2v42.5h-21.2zM491.0 50.7h21.2v42.5h-21.2zM512.6 50.7h21.2v42.5h-21.2zM534.1 50.7h21.2v42.5h-21.2zM38.7 104.4h21.2v42.5h-21.2zM60.2 104.4h21.2v42.5h-21.2zM81.7 104.4h21.2v42.5h-21.2zM103.3 104.4h21.2v42.5h-21.2zM124.8 104.4h21.2v42.5h-21.2zM146.4 104.4h21.2v42.5h-21.2zM167.9 104.4h21.2v42.5h-21.2zM189.5 104.4h21.2v42.5h-21.2zM211.0 104.4h21.2v42.5h-21.2zM232.5 104.4h21.2v42.5h-21.2zM254.1 104.4h21.2v42.5h-21.2zM275.6 104.4h21.2v42.5h-21.2zM297.2 104.4h21.2v42.5h-21.2zM318.7 104.4h21.2v42.5h-21.2zM340.2 104.4h21.2v42.5h-21.2zM361.8 104.4h21.2v42.5h-21.2zM383.3 104.4h21.2v42.5h-21.2zM404.9 104.4h21.2v42.5h-21.2zM426.4 104.4h21.2v42.5h-21.2zM448.0 104.4h21.2v42.5h-21.2zM469.5 104.4h21.2v42.5h-21.2zM491.0 104.4h21.2v42.5h-21.2zM512.6 104.4h21.2v42.5h-21.2zM534.1 104.4h21.2v42.5h-21.2zM38.7 158.1h21.2v42.5h-21.2zM60.2 158.1h21.2v42.5h-21.2zM81.7 158.1h21.2v42.5h-21.2zM103.3 158.1h21.2v42.5h-21.2zM124.8 158.1h21.2v42.5h-21.2zM146.4 158.1h21.2v42.5h-21.2zM167.9 158.1h21.2v42.5h-21.2zM189.5 158.1h21.2v42.5h-21.2zM211.0 158.1h21.2v42.5h-21.2zM232.5 158.1h21.2v42.5h-21.2zM254.1 158.1h21.2v42.5h-21.2zM275.6 158.1h21.2v42.5h-21.2zM297.2 158.1h21.2v42.5h-21.2zM318.7 158.1h21.2v42.5h-21.2zM340.2 158.1h21.2v42.5h-21.2zM361.8 158.1h21.2v42.5h-21.2zM383.3 158.1h21.2v42.5h-21.2zM404.9 158.1h21.2v42.5h-21.2zM426.4 158.1h21.2v42.5h-21.2zM448.0 158.1h21.2v42.5h-21.2zM469.5 158.1h21.2v42.5h-21.2zM491.0 158.1h21.2v42.5h-21.2zM512.6 158.1h21.2v42.5h-21.2zM534.1 158.1h21.2v42.5h-21.2zM38.7 211.8h21.2v42.5h-21.2zM60.2 211.8h21.2v42.5h-21.2zM81.7 211.8h21.2v42.5h-21.2zM103.3 211.8h21.2v42.5h-21.2zM124.8 211.8h21.2v42.5h-21.2zM146.4 211.8h21.2v42.5h-21.2zM167.9 211.8h21.2v42.5h-21.2zM189.5 211.8h21.2v42.5h-21.2zM211.0 211.8h21.2v42.5h-21.2zM232.5 211.8h21.2v42.5h-21.2zM254.1 211.8h21.2v42.5h-21.2zM275.6 211.8h21.2v42.5h-21.2zM297.2 211.8h21.2v42.5h-21.2zM318.7 211.8h21.2v42.5h-21.2zM340.2 211.8h21.2v42.5h-21.2zM361.8 211.8h21.2v42.5h-21.2zM383.3 211.8h21.2v42.5h-21.2zM404.9 211.8h21.2v42.5h-21.2zM426.4 211.8h21.2v42.5h-21.2zM448.0 211.8h21.2v42.5h-21.2zM469.5 211.8h21.2v42.5h-21.2zM491.0 211.8h21.2v42.5h-21.2zM512.6 211.8h21.2v42.5h-21.2zM534.1 211.8h21.2v42.5h-21.2zM38.7 265.6h21.2v42.5h-21.2zM60.2 265.6h21.2v42.5h-21.2zM81.7 265.6h21.2v42.5h-21.2zM103.3 265.6h21.2v42.5h-21.2zM124.8 265.6h21.2v42.5h-21.2zM146.4 265.6h21.2v42.5h-21.2zM167.9 265.6h21.2v42.5h-21.2zM189.5 265.6h21.2v42.5h-21.2zM211.0 265.6h21.2v42.5h-21.2zM232.5 265.6h21.2v42.5h-21.2zM254.1 265.6h21.2v42.5h-21.2zM275.6 265.6h21.2v42.5h-21.2zM297.2 265.6h21.2v42.5h-21.2zM318.7 265.6h21.2v42.5h-21.2zM340.2 265.6h21.2v42.5h-21.2zM361.8 265.6h21.2v42.5h-21.2zM383.3 265.6h21.2v42.5h-21.2zM404.9 265.6h21.2v42.5h-21.2zM426.4 265.6h21.2v42.5h-21.2zM448.0 265.6h21.2v42.5h-21.2zM469.5 265.6h21.2v42.5h-21.2zM491.0 265.6h21.2v42.5h-21.2zM512.6 265.6h21.2v42.5h-21.2zM534.1 265.6h21.2v42.5h-21.2z" fill="#2F7FD6" stroke="#FFFFFF" stroke-width=".6"></path></svg>
+</div>
+</div>
+
+</div>
+<section id="pitch" style="position: relative; overflow: hidden; background: linear-gradient(rgb(11, 42, 85) 0%, rgb(47, 127, 196) 70%, rgb(5, 11, 22) 100%);">
+<div style="max-width: 1380px; margin: 0px auto; padding: 60px 24px 64px;">
+<p class="mono in" style="margin: 0px 0px 16px; font-size: 14px; font-weight: 600; color: rgb(255, 255, 255); letter-spacing: 0.12em; text-transform: uppercase;">Solar design engineering &amp; permit drawings · India to worldwide</p>
+<p class="in" style="margin: 0px; font-family: &quot;Space Grotesk&quot;, sans-serif; font-size: 96px; line-height: 0.95; font-weight: 700; letter-spacing: -0.03em; color: rgb(255, 255, 255); max-width: 1000px; animation-delay: 0.1s;">Solar plants, engineered to the last string.</p>
+<p class="in" style="margin: 22px 0px 28px; font-size: 19px; color: rgb(255, 255, 255); max-width: 720px; animation-delay: 0.2s;">Start here: enter your site and structure, watch the sun cross the sky, and see the row pitch that keeps your plant shade-free.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start;">
+
+<div class="glass" style="flex: 1 1 330px; max-width: 400px; min-width: 0px; padding: 22px;">
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234);">SITE &amp; MODULE</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 10px; margin-top: 12px;">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Latitude<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">°</span></span></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Longitude<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">°</span></span></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Module length<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Module width<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">m</span></span></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Tilt angle<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">°</span></span></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Modules along row<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">nos</span></span></label><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: rgb(213, 222, 234);">Pitch to check<span style="display: flex; align-items: center; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px;"><input type="number" step="any" placeholder="auto" style="flex: 1 1 0%; min-width: 0px; width: 100%; padding: 11px 10px; background: transparent; border: 0px; color: rgb(255, 255, 255); font-size: 15px; font-weight: 600;"><span class="mono" style="padding: 0px 8px; font-size: 11px; color: rgb(169, 184, 204);">m</span></span></label>
+</div>
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234); margin-top: 18px;">STRUCTURE (MODULES UP THE SLOPE)</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 8px; margin-top: 8px;">
+<button type="button" aria-pressed="false" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">1P</button><button type="button" aria-pressed="true" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgb(255, 255, 255); background: rgb(255, 255, 255); color: rgb(11, 31, 58);">2P</button><button type="button" aria-pressed="false" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">3P</button>
+</div>
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234); margin-top: 16px;">MODULE ORIENTATION</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 8px; margin-top: 8px;">
+<button type="button" aria-pressed="true" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgb(255, 255, 255); background: rgb(255, 255, 255); color: rgb(11, 31, 58);">Portrait</button><button type="button" aria-pressed="false" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">Landscape</button>
+</div>
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234); margin-top: 16px;">SHADE-FREE WINDOW (SOLAR TIME)</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 8px; margin-top: 8px;">
+<button type="button" aria-pressed="false" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">10 – 2</button><button type="button" aria-pressed="true" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgb(255, 255, 255); background: rgb(255, 255, 255); color: rgb(11, 31, 58);">9 – 3</button><button type="button" aria-pressed="false" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">8 – 4</button>
+</div>
+</div>
+
+<div style="flex: 999 1 520px; min-width: 0px; display: flex; flex-direction: column; gap: 16px;">
+<div class="glass" style="padding: 10px; background: rgba(5, 11, 22, 0.35);">
+<svg viewBox="0 0 900 470" role="img" aria-label="Side view of three module rows with the sun and their shadows at the selected time" style="width: 100%; height: auto; display: block;">
+<path d="M110 380A340 320 0 0 1 790 380" fill="none" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 8"></path>
+<g opacity="1"><circle class="glow" cx="210.6" cy="152.8" r="56" fill="#FFB347" opacity=".3"></circle><circle cx="210.6" cy="152.8" r="24" fill="#FFC94D"></circle><path class="flow" d="M267.4 305.8L340.9 380M485.1 305.8L558.7 380M702.9 305.8L776.5 380" fill="none" stroke="#FFD08A" stroke-width="1.5"></path></g>
+<rect x="0" y="380" width="900" height="90" fill="#08162A"></rect>
+<line x1="0" y1="380" x2="900" y2="380" stroke="#6FD3FF" stroke-width="1.5"></line>
+<path d="M140.4 380H340.9v10H140.4zM358.1 380H558.7v10H358.1zM575.9 380H776.5v10H575.9z" fill="#000000" opacity="0.55"></path>
+<path d="M120.0 380V359.4M267.4 380V305.8M337.8 380V359.4M485.1 380V305.8M555.5 380V359.4M702.9 380V305.8" fill="none" stroke="#9DB2CC" stroke-width="3"></path>
+<path d="M120.0 359.4L267.4 305.8M337.8 359.4L485.1 305.8M555.5 359.4L702.9 305.8" fill="none" stroke="#3E96F0" stroke-width="8" stroke-linecap="round"></path>
+<path d="" fill="none" stroke="#FF7A6B" stroke-width="8" stroke-linecap="round"></path>
+<path d="M120 410H337.8M120 402v16M337.8 402v16" fill="none" stroke="#6FD3FF" stroke-width="1"></path>
+<text x="228.9" y="436" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#6FD3FF">PITCH 6.35 m</text>
+<text x="20" y="460" font-family="JetBrains Mono, monospace" font-size="12" fill="#9DB2CC">← EQUATOR SIDE</text>
+<text x="880" y="460" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#9DB2CC">POLE SIDE →</text>
+<text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="13" fill="#FFFFFF">11:33 SOLAR (≈ 12:11 IST) · SUN 44.9°</text>
+</svg>
+</div>
+
+<div class="glass" style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+<button type="button" class="mono" style="min-width: 110px; min-height: 44px; border: 1px solid rgb(241, 102, 35); background: transparent; color: rgb(255, 184, 143); border-radius: 10px; cursor: pointer; font-weight: 600;">❚❚ PAUSE</button>
+<label class="mono" style="flex: 1 1 260px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: rgb(213, 222, 234);">TIME<input type="range" min="5" max="19" step="0.05" aria-label="Time of day" style="flex: 1 1 0%; accent-color: rgb(241, 102, 35); height: 44px;"></label>
+<div style="display: flex; gap: 8px;">
+<button type="button" aria-pressed="true" style="min-height: 44px; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; border: 1px solid rgb(255, 255, 255); background: rgb(255, 255, 255); color: rgb(11, 31, 58);">Winter</button><button type="button" aria-pressed="false" style="min-height: 44px; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">Equinox</button><button type="button" aria-pressed="false" style="min-height: 44px; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.06); color: rgb(255, 255, 255);">Summer</button>
+</div>
+</div>
+
+<div class="glass" style="padding: 16px 18px;">
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234);">SUN PATH · ELEVATION THROUGH THE DAY</div>
+<svg viewBox="0 0 300 118" role="img" aria-label="Sun elevation through the day for winter solstice, equinox and summer solstice" style="width: 100%; height: auto; display: block; margin-top: 8px;">
+<rect x="90" y="6" width="120" height="94" fill="#7BE495" opacity=".14"></rect>
+<line x1="10" y1="100" x2="290" y2="100" stroke="rgba(255,255,255,.4)"></line>
+<path d="M10.0 100.0L20.0 100.0L30.0 100.0L40.0 100.0L50.0 95.5L60.0 89.4L70.0 83.5L80.0 77.8L90.0 72.5L100.0 67.7L110.0 63.3L120.0 59.7L130.0 57.0L140.0 55.2L150.0 54.6L160.0 55.2L170.0 57.0L180.0 59.7L190.0 63.3L200.0 67.7L210.0 72.5L220.0 77.8L230.0 83.5L240.0 89.4L250.0 95.5L260.0 100.0L270.0 100.0L280.0 100.0L290.0 100.0" fill="none" stroke="#6FD3FF" stroke-width="2.4"></path>
+<path d="M10.0 100.0L20.0 100.0L30.0 100.0L40.0 93.0L50.0 86.0L60.0 79.1L70.0 72.2L80.0 65.4L90.0 58.7L100.0 52.3L110.0 46.1L120.0 40.5L130.0 35.7L140.0 32.4L150.0 31.2L160.0 32.4L170.0 35.7L180.0 40.5L190.0 46.1L200.0 52.3L210.0 58.7L220.0 65.4L230.0 72.2L240.0 79.1L250.0 86.0L260.0 93.0L270.0 100.0L280.0 100.0L290.0 100.0" fill="none" stroke="#FFFFFF" stroke-width="0.8"></path>
+<path d="M10.0 100.0L20.0 98.2L30.0 91.7L40.0 85.2L50.0 78.6L60.0 71.9L70.0 65.1L80.0 58.4L90.0 51.5L100.0 44.7L110.0 37.8L120.0 30.9L130.0 24.1L140.0 17.3L150.0 12.3L160.0 17.3L170.0 24.1L180.0 30.9L190.0 37.8L200.0 44.7L210.0 51.5L220.0 58.4L230.0 65.1L240.0 71.9L250.0 78.6L260.0 85.2L270.0 91.7L280.0 98.2L290.0 100.0" fill="none" stroke="#FFC94D" stroke-width="0.8"></path>
+<line x1="141.0" y1="6" x2="141.0" y2="100" stroke="rgba(255,255,255,.35)"></line>
+<circle cx="141.0" cy="55.1" r="4" fill="#F16623" stroke="#FFFFFF"></circle>
+<g font-family="JetBrains Mono, monospace" font-size="7" fill="#D5DEEA"><text x="10" y="112">05</text><text x="88" y="112">09</text><text x="145" y="112">12</text><text x="203" y="112">15</text><text x="280" y="112">19</text><text x="12" y="14">90°</text></g>
+</svg>
+<div class="mono" style="font-size: 11px; color: rgb(213, 222, 234); margin-top: 4px;">GREEN BAND = SHADE-FREE WINDOW · THICK LINE = SELECTED DAY</div>
+</div>
+</div>
+
+<div class="glass" style="flex: 1 1 290px; max-width: 380px; min-width: 0px; padding: 22px;">
+<div class="mono" style="font-size: 12px; letter-spacing: 0.12em; color: rgb(213, 222, 234);">MINIMUM ROW PITCH</div>
+<div style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-size: 76px; font-weight: 700; line-height: 1; color: rgb(255, 255, 255); letter-spacing: -0.03em; margin-top: 4px;">6.35<span style="font-size: 24px; letter-spacing: 0px;"> m</span></div>
+<div class="mono" style="font-size: 12px; color: rgb(213, 222, 234); margin-top: 6px;">SHADE-FREE 09:00–15:00 ON WINTER SOLSTICE</div>
+<div class="mono" style="margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 13px; background: rgba(123, 228, 149, 0.18); color: rgb(155, 240, 176);">✓ SHADE-FREE AT THIS TIME</div>
+<div style="margin-top: 14px;">
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">Clear gap between rows</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">2.05 m</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">Shadow at window end (21 Dec)</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">2.05 m</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">Sun elevation at window end</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">27.5°</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">Table slope length (2P)</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">4.58 m</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">Top edge rise</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">1.57 m</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">GCR at this pitch</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">72 %</span></div><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0px; border-top: 1px solid rgba(255, 255, 255, 0.18); font-size: 14px;"><span style="color: rgb(213, 222, 234);">Table length along row</span><span style="font-weight: 600; color: rgb(255, 255, 255); text-align: right;">32.3 m</span></div>
+</div>
+<a href="#contact" style="display: block; margin-top: 16px; text-align: center; background: rgb(255, 255, 255); color: rgb(11, 31, 58); font-weight: 600; text-decoration: none; padding: 13px; border-radius: 99px;">Get this layout designed</a>
+</div>
+
+</div>
+<p style="margin: 22px 0px 0px; font-size: 13px; color: rgb(197, 208, 223); max-width: 980px;">First-pass check: flat ground, fixed-tilt rows facing the equator, pitch sized on the winter solstice at the end of the chosen window. Sloping ground, row azimuth, trackers and yield optimisation need a detailed study. Longitude is used only to show the approximate clock time.</p>
+</div>
+</section>
+<div style="max-width: 1320px; margin: 0px auto; padding: 0px 24px 80px;">
+<div id="studio" class="glass" style="margin-top: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;">
+<div style="flex: 1 1 520px; min-width: 0px;"><p class="mono" style="margin: 0px 0px 8px; font-size: 12px; color: rgb(241, 102, 35); letter-spacing: 0.14em;">COMING TO THIS PAGE</p><h2 style="margin: 0px; font-size: 34px; color: rgb(255, 255, 255);">Urja Solar Design Studio</h2><p style="margin: 10px 0px 0px; color: rgb(197, 208, 223);">The full rooftop design tool: draw the roof on a map, place obstacles and walkways, run the shadow study, auto-place modules and get the BOQ and quotation.</p></div>
+<a class="btn" href="/" style="background: rgb(241, 102, 35); color: rgb(11, 31, 58); font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 99px;">Ask for early access</a>
+</div>
+<p style="margin: 28px 0px 0px; font-size: 14px; color: rgb(169, 184, 204); max-width: 900px;">These tools give quick first-pass numbers. They are not a substitute for a detailed design: final cable sizes need derating, short-circuit and reactance checks, and bankable energy numbers need a PVsyst study. Need that? <a href="/">Talk to our engineers.</a></p>
+</div>
+
+</div>
+</div>
+<template id="dc-template">
+<div id="top" style="font-family: 'Inter', sans-serif; color: #E8EEF7; line-height: 1.55; min-height: 100vh; background: radial-gradient(900px 520px at 80% 0%, rgba(241,102,35,.18), transparent), radial-gradient(800px 500px at 0% 40%, rgba(47,127,214,.2), transparent), #050B16">
+
+<header style="position: sticky; top: 0; z-index: 30; background: rgba(5,11,22,.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.1)">
+<div style="max-width: 1320px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
+<a href="/" style="display: flex; align-items: center; gap: 12px; color: #FFFFFF; text-decoration: none">
+<img src="/assets/img/c8fa4683a58899d8b031c57c043665e6.png" alt="Urja Consulting Engineers logo" style="width: 44px; height: 44px; border-radius: 10px; background: #FFFFFF; display: block">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">Urja Consulting Engineers</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
+<a href="/" style="color: #D5DEEA; text-decoration: none">Home</a>
+<a href="/about-us/" style="color: #D5DEEA; text-decoration: none">About us</a>
+<a href="/service/" style="color: #D5DEEA; text-decoration: none">Service</a>
+<a href="/projects/" style="color: #D5DEEA; text-decoration: none">Projects</a>
+<a href="#top" aria-current="page" style="color: #FFFFFF; font-weight: 600; text-decoration: none; border-bottom: 2px solid #F16623; padding-bottom: 2px">Free Tool</a>
+<a class="btn" href="/#contact" style="background: #F16623; color: #0B1F3A; font-weight: 600; text-decoration: none; padding: 12px 20px; border-radius: 99px">Start Project</a>
+</nav>
+</div>
+</header>
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 56px 24px 80px">
+<p class="mono in" style="margin: 0 0 14px; font-size: 13px; color: #F16623; letter-spacing: .14em">FREE FOR EVERYONE · NO LOGIN</p>
+<h1 class="in" style="margin: 0; font-size: 76px; line-height: .98; letter-spacing: -0.03em; color: #FFFFFF; max-width: 900px">Solar engineering tools.</h1>
+
+<div role="tablist" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" role="tab" aria-selected="{{t.sel}}" onClick="{{t.pick}}" class="btn" style="min-height: 48px; padding: 10px 22px; border-radius: 99px; cursor: pointer; font-weight: 600; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px">
+<div class="glass" style="flex: 1 1 420px; min-width: 0; padding: 30px">
+<h2 style="margin: 0 0 6px; font-size: 30px; color: #FFFFFF">{{title}}</h2>
+<p style="margin: 0 0 22px; color: #C5D0DF">{{sub}}</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="5"><label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #D5DEEA">{{f.label}}<span style="display: flex; align-items: center; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.25); border-radius: 10px"><input type="number" step="any" value="{{f.val}}" onChange="{{f.on}}" style="flex: 1; min-width: 0; padding: 13px; background: transparent; border: 0; color: #FFFFFF; font-size: 17px; font-weight: 600; outline-offset: 2px"><span class="mono" style="padding: 0 12px; font-size: 12px; color: #A9B8CC">{{f.unit}}</span></span></label></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height: 44px; padding: 8px 18px; border-radius: 10px; cursor: pointer; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-weight: 600">{{c.label}}</button></sc-for>
+</div>
+<p class="mono" style="margin: 22px 0 0; font-size: 12px; color: #A9B8CC">{{note}}</p>
+</div>
+
+<div class="glass" style="flex: 1 1 420px; min-width: 0; padding: 30px">
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA">{{head.label}}</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 84px; font-weight: 700; line-height: 1; color: #F16623; letter-spacing: -0.03em; margin-top: 6px; overflow-wrap: anywhere">{{head.val}}<span style="font-size: 24px; color: #FFFFFF; letter-spacing: 0"> {{head.unit}}</span></div>
+<sc-if value="{{hasVerdict}}" hint-placeholder-val="{{ false }}"><div class="mono" style="margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-weight: 600; background: {{vBg}}; color: {{vFg}}">{{verdict}}</div></sc-if>
+<div style="margin-top: 18px">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.16)"><span style="color: #D5DEEA">{{r.label}}</span><span style="font-weight: 600; color: #FFFFFF; text-align: right">{{r.val}}</span></div></sc-for>
+</div>
+<sc-if value="{{showBars}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 18px"><div class="mono" style="font-size: 12px; color: #A9B8CC">MONTH-WISE SHAPE · INDICATIVE FOR WESTERN INDIA</div><div style="display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 10px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="12"><div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px"><div style="width: 100%; height: {{b.h}}; background: #F16623; border-radius: 4px 4px 0 0; transition: height .4s"></div><span class="mono" style="font-size: 10px; color: #A9B8CC">{{b.m}}</span></div></sc-for>
+</div></div></sc-if>
+<sc-if value="{{showRoof}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 600 400" style="width: 100%; height: auto; display: block; margin-top: 18px; background: rgba(0,0,0,.35); border-radius: 12px" role="img" aria-label="Plan of the roof with module rows"><rect x="{{rf.x}}" y="{{rf.y}}" width="{{rf.w}}" height="{{rf.h}}" fill="#0E2444" stroke="#6FD3FF" stroke-width="2"></rect><rect x="{{rf.ux}}" y="{{rf.uy}}" width="{{rf.uw}}" height="{{rf.uh}}" fill="none" stroke="#FF7A6B" stroke-dasharray="6 5"></rect><path d="{{rf.d}}" fill="#2F7FD6" stroke="#FFFFFF" stroke-width=".6"></path></svg></sc-if>
+</div>
+</div>
+
+</div>
+<section id="pitch" style="position: relative; overflow: hidden; background: linear-gradient(180deg, {{skyTop}} 0%, {{skyBot}} 70%, #050B16 100%)">
+<div style="max-width: 1380px; margin: 0 auto; padding: 60px 24px 64px">
+<p class="mono in" style="margin: 0 0 16px; font-size: 14px; font-weight: 600; color: #FFFFFF; letter-spacing: .12em; text-transform: uppercase">Solar design engineering &amp; permit drawings · India to worldwide</p>
+<p class="in" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 96px; line-height: .95; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF; max-width: 1000px; animation-delay: .1s">Solar plants, engineered to the last string.</p>
+<p class="in" style="margin: 22px 0 28px; font-size: 19px; color: #FFFFFF; max-width: 720px; animation-delay: .2s">Start here: enter your site and structure, watch the sun cross the sky, and see the row pitch that keeps your plant shade-free.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<div class="glass" style="flex: 1 1 330px; max-width: 400px; min-width: 0; padding: 22px">
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA">SITE &amp; MODULE</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px">
+<sc-for list="{{pFields}}" as="f" hint-placeholder-count="9"><label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #D5DEEA">{{f.label}}<span style="display: flex; align-items: center; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.25); border-radius: 10px"><input type="number" step="any" value="{{f.val}}" placeholder="{{f.ph}}" onChange="{{f.on}}" style="flex: 1; min-width: 0; width: 100%; padding: 11px 10px; background: transparent; border: 0; color: #FFFFFF; font-size: 15px; font-weight: 600"><span class="mono" style="padding: 0 8px; font-size: 11px; color: #A9B8CC">{{f.unit}}</span></span></label></sc-for>
+</div>
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA; margin-top: 18px">STRUCTURE (MODULES UP THE SLOPE)</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+<sc-for list="{{structs}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA; margin-top: 16px">MODULE ORIENTATION</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+<sc-for list="{{orients}}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA; margin-top: 16px">SHADE-FREE WINDOW (SOLAR TIME)</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px">
+<sc-for list="{{wins}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height: 44px; border-radius: 10px; cursor: pointer; font-weight: 600; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div class="glass" style="padding: 10px; background: rgba(5,11,22,.35)">
+<svg viewBox="0 0 900 470" style="width: 100%; height: auto; display: block" role="img" aria-label="Side view of three module rows with the sun and their shadows at the selected time">
+<path d="M110 380A340 320 0 0 1 790 380" fill="none" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 8"></path>
+<g opacity="{{sunOp}}"><circle class="glow" cx="{{sx}}" cy="{{sy}}" r="56" fill="#FFB347" opacity=".3"></circle><circle cx="{{sx}}" cy="{{sy}}" r="24" fill="#FFC94D"></circle><path class="flow" d="{{rays}}" fill="none" stroke="#FFD08A" stroke-width="1.5"></path></g>
+<rect x="0" y="380" width="900" height="90" fill="#08162A"></rect>
+<line x1="0" y1="380" x2="900" y2="380" stroke="#6FD3FF" stroke-width="1.5"></line>
+<path d="{{shadows}}" fill="#000000" opacity="{{shOp}}"></path>
+<path d="{{legs}}" fill="none" stroke="#9DB2CC" stroke-width="3"></path>
+<path d="{{tblOk}}" fill="none" stroke="#3E96F0" stroke-width="8" stroke-linecap="round"></path>
+<path d="{{tblBad}}" fill="none" stroke="#FF7A6B" stroke-width="8" stroke-linecap="round"></path>
+<path d="{{dim}}" fill="none" stroke="#6FD3FF" stroke-width="1"></path>
+<text x="{{dimX}}" y="436" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="#6FD3FF">PITCH {{pitchTxt}} m</text>
+<text x="20" y="460" font-family="JetBrains Mono, monospace" font-size="12" fill="#9DB2CC">← EQUATOR SIDE</text>
+<text x="880" y="460" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="12" fill="#9DB2CC">POLE SIDE →</text>
+<text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="13" fill="#FFFFFF">{{timeTxt}} · SUN {{altTxt}}</text>
+</svg>
+</div>
+
+<div class="glass" style="padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<button type="button" onClick="{{togglePlay}}" class="mono" style="min-width: 110px; min-height: 44px; border: 1px solid #F16623; background: transparent; color: #FFB88F; border-radius: 10px; cursor: pointer; font-weight: 600">{{playLabel}}</button>
+<label class="mono" style="flex: 1 1 260px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: #D5DEEA">TIME<input type="range" min="5" max="19" step="0.05" value="{{hourVal}}" onChange="{{onHour}}" aria-label="Time of day" style="flex: 1; accent-color: #F16623; height: 44px"></label>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{days}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height: 44px; padding: 6px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 14px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+
+<div class="glass" style="padding: 16px 18px">
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA">SUN PATH · ELEVATION THROUGH THE DAY</div>
+<svg viewBox="0 0 300 118" style="width: 100%; height: auto; display: block; margin-top: 8px" role="img" aria-label="Sun elevation through the day for winter solstice, equinox and summer solstice">
+<rect x="{{bandX}}" y="6" width="{{bandW}}" height="94" fill="#7BE495" opacity=".14"></rect>
+<line x1="10" y1="100" x2="290" y2="100" stroke="rgba(255,255,255,.4)"></line>
+<path d="{{cv0}}" fill="none" stroke="{{cc0}}" stroke-width="{{cw0}}"></path>
+<path d="{{cv1}}" fill="none" stroke="{{cc1}}" stroke-width="{{cw1}}"></path>
+<path d="{{cv2}}" fill="none" stroke="{{cc2}}" stroke-width="{{cw2}}"></path>
+<line x1="{{dotX}}" y1="6" x2="{{dotX}}" y2="100" stroke="rgba(255,255,255,.35)"></line>
+<circle cx="{{dotX}}" cy="{{dotY}}" r="4" fill="#F16623" stroke="#FFFFFF"></circle>
+<g font-family="JetBrains Mono, monospace" font-size="7" fill="#D5DEEA"><text x="10" y="112">05</text><text x="88" y="112">09</text><text x="145" y="112">12</text><text x="203" y="112">15</text><text x="280" y="112">19</text><text x="12" y="14">90°</text></g>
+</svg>
+<div class="mono" style="font-size: 11px; color: #D5DEEA; margin-top: 4px">GREEN BAND = SHADE-FREE WINDOW · THICK LINE = SELECTED DAY</div>
+</div>
+</div>
+
+<div class="glass" style="flex: 1 1 290px; max-width: 380px; min-width: 0; padding: 22px">
+<div class="mono" style="font-size: 12px; letter-spacing: .12em; color: #D5DEEA">MINIMUM ROW PITCH</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-size: 76px; font-weight: 700; line-height: 1; color: #FFFFFF; letter-spacing: -0.03em; margin-top: 4px">{{pitchMinTxt}}<span style="font-size: 24px; letter-spacing: 0"> m</span></div>
+<div class="mono" style="font-size: 12px; color: #D5DEEA; margin-top: 6px">{{basis}}</div>
+<div class="mono" style="margin-top: 14px; padding: 10px 12px; border-radius: 10px; font-weight: 600; font-size: 13px; background: {{stBg}}; color: {{stFg}}">{{status}}</div>
+<div style="margin-top: 14px">
+<sc-for list="{{pResults}}" as="r" hint-placeholder-count="8"><div style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(255,255,255,.18); font-size: 14px"><span style="color: #D5DEEA">{{r.label}}</span><span style="font-weight: 600; color: #FFFFFF; text-align: right">{{r.val}}</span></div></sc-for>
+</div>
+<a href="#contact" style="display: block; margin-top: 16px; text-align: center; background: #FFFFFF; color: #0B1F3A; font-weight: 600; text-decoration: none; padding: 13px; border-radius: 99px">Get this layout designed</a>
+</div>
+
+</div>
+<p style="margin: 22px 0 0; font-size: 13px; color: #C5D0DF; max-width: 980px">First-pass check: flat ground, fixed-tilt rows facing the equator, pitch sized on the winter solstice at the end of the chosen window. Sloping ground, row azimuth, trackers and yield optimisation need a detailed study. Longitude is used only to show the approximate clock time.</p>
+</div>
+</section>
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 24px 80px">
+<div id="studio" class="glass" style="margin-top: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0"><p class="mono" style="margin: 0 0 8px; font-size: 12px; color: #F16623; letter-spacing: .14em">COMING TO THIS PAGE</p><h2 style="margin: 0; font-size: 34px; color: #FFFFFF">Urja Solar Design Studio</h2><p style="margin: 10px 0 0; color: #C5D0DF">The full rooftop design tool: draw the roof on a map, place obstacles and walkways, run the shadow study, auto-place modules and get the BOQ and quotation.</p></div>
+<a class="btn" href="/" style="background: #F16623; color: #0B1F3A; font-weight: 600; text-decoration: none; padding: 16px 28px; border-radius: 99px">Ask for early access</a>
+</div>
+<p style="margin: 28px 0 0; font-size: 14px; color: #A9B8CC; max-width: 900px">These tools give quick first-pass numbers. They are not a substitute for a detailed design: final cable sizes need derating, short-circuit and reactance checks, and bankable energy numbers need a PVsyst study. Need that? <a href="/">Talk to our engineers.</a></p>
+</div>
+
+</div>
+</template>
+<script type="text/plain" id="dc-logic" data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      const st = this.state || {};
+      if (st.paused) return;
+      let h = (st.hour ?? 9) + 0.05;
+      if (h > 18.6) h = 5.6;
+      this.setState({ hour: h });
+    }, 70);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  calc() {
+    const st = this.state || {}, V = st.pv || {}, C = st.pc || {};
+    const DEF = { lat: 21.17, lon: 72.83, ml: 2.278, mw: 1.134, wp: 550, tilt: 20, mpr: 28, rows: 10, pitch: '' };
+    const n = (k) => { const x = parseFloat(V[k] ?? DEF[k]); return isFinite(x) ? x : 0; };
+    const R = Math.PI / 180, cl = (x, a, b) => Math.min(b, Math.max(a, x));
+    const fm = (x, d) => (isFinite(x) ? x : 0).toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const FD = [['lat', 'Latitude', '°', ''], ['lon', 'Longitude', '°', ''], ['ml', 'Module length', 'm', ''], ['mw', 'Module width', 'm', ''], ['tilt', 'Tilt angle', '°', ''], ['mpr', 'Modules along row', 'nos', ''], ['pitch', 'Pitch to check', 'm', 'auto']];
+    const fields = FD.map(([k, label, unit, ph]) => ({ label, unit, ph, val: V[k] ?? String(DEF[k]), on: (e) => this.setState({ pv: Object.assign({}, V, { [k]: e.target.value }) }) }));
+    const chip = (g, labels, def) => labels.map((label, i) => {
+      const on = (C[g] ?? def) === i;
+      return { label, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'rgba(255,255,255,.06)', fg: on ? '#0B1F3A' : '#FFFFFF', bd: on ? '#FFFFFF' : 'rgba(255,255,255,.25)', pick: () => this.setState({ pc: Object.assign({}, C, { [g]: i }) }) };
+    });
+    const sI = C.st ?? 1, oI = C.or ?? 0, wI = C.win ?? 1, dI = C.day ?? 0;
+    const phi = cl(Math.abs(n('lat')), 0, 66) * R;
+    const sun = (dec, t) => {
+      const H = (t - 12) * 15 * R;
+      const sa = Math.sin(phi) * Math.sin(dec) + Math.cos(phi) * Math.cos(dec) * Math.cos(H);
+      const alt = Math.asin(cl(sa, -1, 1));
+      const den = Math.cos(alt) * Math.cos(phi);
+      const cosAz = den > 1e-6 ? cl((sa * Math.sin(phi) - Math.sin(dec)) / den, -1, 1) : 1;
+      return { alt, cosAz };
+    };
+    const N = sI + 1, portrait = oI === 0;
+    const upDim = portrait ? n('ml') : n('mw'), acDim = portrait ? n('mw') : n('ml');
+    const Ls = N * upDim + (N - 1) * 0.02, tilt = cl(n('tilt'), 0, 60) * R;
+    const h = Ls * Math.sin(tilt), p = Ls * Math.cos(tilt);
+    const WIN = [[10, 14], [9, 15], [8, 16]][wI], DECS = [-23.45 * R, 0, 23.45 * R];
+    const sd = sun(DECS[0], WIN[1]);
+    const okDesign = sd.alt > 2 * R;
+    const dsh = okDesign ? Math.max(0, h * sd.cosAz / Math.tan(sd.alt)) : 0;
+    const pitchMin = p + dsh;
+    const userP = n('pitch');
+    const pitchU = userP > 0 ? userP : (okDesign ? pitchMin : p * 3);
+    const hour = st.hour ?? 9;
+    const sc = sun(DECS[dI], hour), up = sc.alt > 0.5 * R;
+    const k = up ? cl(sc.cosAz / Math.tan(sc.alt), -40, 40) : 0;
+    const shaded = up && h * k > (pitchU - p) + 0.005;
+
+    const clr = 0.6, s = Math.min(70, 600 / Math.max(0.5, 2 * pitchU + p + 0.5)), x0 = 120, gy = 380;
+    let tblOk = '', tblBad = '', legs = '', shadows = '', rays = '';
+    for (let i = 0; i < 3; i++) {
+      const xl = x0 + i * pitchU * s, xh = xl + p * s, yl = gy - clr * s, yh = gy - (clr + h) * s;
+      const seg = 'M' + xl.toFixed(1) + ' ' + yl.toFixed(1) + 'L' + xh.toFixed(1) + ' ' + yh.toFixed(1);
+      if (shaded && i > 0) tblBad += seg; else tblOk += seg;
+      legs += 'M' + xl.toFixed(1) + ' ' + gy + 'V' + yl.toFixed(1) + 'M' + xh.toFixed(1) + ' ' + gy + 'V' + yh.toFixed(1);
+      if (up) {
+        const a = xl + clr * k * s, b = xh + (clr + h) * k * s, lo = cl(Math.min(a, b), -50, 950), hi = cl(Math.max(a, b), -50, 950);
+        shadows += 'M' + lo.toFixed(1) + ' ' + gy + 'H' + hi.toFixed(1) + 'v10H' + lo.toFixed(1) + 'z';
+        rays += 'M' + xh.toFixed(1) + ' ' + yh.toFixed(1) + 'L' + cl(b, -400, 1300).toFixed(1) + ' ' + gy;
+      }
+    }
+    const x1 = x0 + pitchU * s;
+    const prof = Math.atan2(Math.sin(sc.alt), Math.cos(sc.alt) * sc.cosAz);
+    const altD = sc.alt / R, f = up ? Math.min(1, altD / 35) : 0;
+    const mix = (a, b, t) => { const q = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = q(a), B = q(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+    const tx = (t) => 10 + (t - 5) / 14 * 280;
+    const curve = (dec) => { let d = ''; for (let t = 5; t <= 19.01; t += 0.5) d += (d ? 'L' : 'M') + tx(t).toFixed(1) + ' ' + (100 - Math.max(0, sun(dec, t).alt / R)).toFixed(1); return d; };
+    const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60), two = (x) => String(x).padStart(2, '0');
+    const lon = n('lon');
+    let clock = '';
+    if (lon >= 68 && lon <= 98) { const c = hour + 4 * (82.5 - lon) / 60, ch = Math.floor(c), cm = Math.floor((c - ch) * 60); clock = ' (≈ ' + two(ch) + ':' + two(cm) + ' IST)'; }
+    const mpr = Math.max(1, Math.round(n('mpr')));
+    const results = [
+      { label: 'Clear gap between rows', val: fm(pitchU - p, 2) + ' m' },
+      { label: 'Shadow at window end (21 Dec)', val: okDesign ? fm(dsh, 2) + ' m' : '—' },
+      { label: 'Sun elevation at window end', val: okDesign ? fm(sd.alt / R, 1) + '°' : 'Below horizon' },
+      { label: 'Table slope length (' + N + 'P)', val: fm(Ls, 2) + ' m' },
+      { label: 'Top edge rise', val: fm(h, 2) + ' m' },
+      { label: 'GCR at this pitch', val: fm(pitchU > 0 ? Ls / pitchU * 100 : 0, 0) + ' %' },
+      { label: 'Table length along row', val: fm(mpr * acDim + (mpr - 1) * 0.02, 1) + ' m' }
+    ];
+    const lineCol = ['#6FD3FF', '#FFFFFF', '#FFC94D'];
+    return {
+      pFields: fields, structs: chip('st', ['1P', '2P', '3P'], 1), orients: chip('or', ['Portrait', 'Landscape'], 0),
+      wins: chip('win', ['10 – 2', '9 – 3', '8 – 4'], 1), days: chip('day', ['Winter', 'Equinox', 'Summer'], 0),
+      skyTop: up ? mix('#2A1E4A', '#0B2A55', f) : '#060E1C', skyBot: up ? mix('#B8582A', '#2F7FC4', f) : '#0B1F3A',
+      sunOp: up ? 1 : 0, sx: (450 - 340 * Math.cos(prof)).toFixed(1), sy: (380 - 320 * Math.sin(prof)).toFixed(1),
+      rays, shadows, shOp: up ? 0.55 : 0, legs, tblOk, tblBad,
+      dim: 'M' + x0 + ' 410H' + x1.toFixed(1) + 'M' + x0 + ' 402v16M' + x1.toFixed(1) + ' 402v16', dimX: ((x0 + x1) / 2).toFixed(1),
+      pitchTxt: fm(pitchU, 2), timeTxt: two(hh) + ':' + two(mm) + ' SOLAR' + clock, altTxt: up ? fm(altD, 1) + '°' : 'BELOW HORIZON',
+      hourVal: hour, playLabel: st.paused ? '▶ PLAY' : '❚❚ PAUSE',
+      togglePlay: () => this.setState({ paused: !(this.state || {}).paused }),
+      onHour: (e) => this.setState({ hour: parseFloat(e.target.value), paused: true }),
+      bandX: tx(WIN[0]), bandW: tx(WIN[1]) - tx(WIN[0]),
+      cv0: curve(DECS[0]), cv1: curve(DECS[1]), cv2: curve(DECS[2]),
+      cc0: lineCol[0], cc1: lineCol[1], cc2: lineCol[2], cw0: dI === 0 ? 2.4 : 0.8, cw1: dI === 1 ? 2.4 : 0.8, cw2: dI === 2 ? 2.4 : 0.8,
+      dotX: tx(hour).toFixed(1), dotY: (100 - Math.max(0, altD)).toFixed(1),
+      pitchMinTxt: okDesign ? fm(pitchMin, 2) : '—',
+      basis: okDesign ? 'SHADE-FREE ' + two(WIN[0]) + ':00–' + two(WIN[1]) + ':00 ON WINTER SOLSTICE' : 'SUN IS BELOW HORIZON IN THIS WINDOW — PICK A SHORTER ONE',
+      status: !up ? 'NIGHT · NO SUN' : (shaded ? '⚠ ROWS ARE SHADING EACH OTHER NOW' : '✓ SHADE-FREE AT THIS TIME'),
+      stBg: !up ? 'rgba(157,178,204,.18)' : (shaded ? 'rgba(255,122,107,.22)' : 'rgba(123,228,149,.18)'),
+      stFg: !up ? '#D5DEEA' : (shaded ? '#FFB3A9' : '#9BF0B0'),
+      pResults: results
+    };
+  }
+  renderVals() {
+    return Object.assign(this.calc(), this.toolVals());
+  }
+  toolVals() {
+    const st = this.state || {};
+    const tool = st.tool ?? 'roof', V = st.v || {}, C = st.c || {};
+    const DEF = {
+      roof: { len: 30, wid: 18, set: 1, ml: 2.278, mw: 1.134, wp: 550, gap: 0.6 },
+      gen: { kwp: 100, psh: 5.5, pr: 78, deg: 0.5 },
+      dc: { i: 13.5, len: 60, v: 1100, size: 4, lim: 1.5 },
+      ac: { kw: 100, v: 415, pf: 0.99, len: 80, size: 120, lim: 2 },
+      bill: { units: 1200, tariff: 8, off: 90, psh: 5.5, pr: 78, cost: 45000 }
+    };
+    const F = {
+      roof: [['len', 'Roof length (E–W)', 'm'], ['wid', 'Roof width (N–S)', 'm'], ['set', 'Edge setback', 'm'], ['ml', 'Module length', 'm'], ['mw', 'Module width', 'm'], ['wp', 'Module rating', 'Wp'], ['gap', 'Gap between rows', 'm']],
+      gen: [['kwp', 'Plant capacity', 'kWp'], ['psh', 'Peak sun hours', 'h/day'], ['pr', 'Performance ratio', '%'], ['deg', 'Yearly degradation', '%']],
+      dc: [['i', 'String current', 'A'], ['len', 'One-way length', 'm'], ['v', 'String voltage', 'V'], ['size', 'Cable size', 'mm²'], ['lim', 'Allowed drop', '%']],
+      ac: [['kw', 'Load / inverter power', 'kW'], ['v', 'Voltage', 'V'], ['pf', 'Power factor', ''], ['len', 'One-way length', 'm'], ['size', 'Cable size per phase', 'mm²'], ['lim', 'Allowed drop', '%']],
+      bill: [['units', 'Monthly consumption', 'kWh'], ['tariff', 'Tariff', '₹/kWh'], ['off', 'Share to cover by solar', '%'], ['psh', 'Peak sun hours', 'h/day'], ['pr', 'Performance ratio', '%'], ['cost', 'Installed cost', '₹/kW']]
+    };
+    const CH = { roof: [['or', ['Portrait', 'Landscape']]], dc: [['mat', ['Copper', 'Aluminium']]], ac: [['mat', ['Copper', 'Aluminium']], ['ph', ['3-phase', '1-phase']]], gen: [], bill: [] };
+    const META = {
+      roof: ['Rooftop quick design', 'How many modules fit on a flat roof?', 'Rooftop quick design'],
+      gen: ['Generation estimate', 'Energy your plant will produce.', 'Generation estimate'],
+      dc: ['DC cable sizing', 'Voltage drop on a string cable.', 'DC cable sizing'],
+      ac: ['AC cable sizing', 'Current and voltage drop on an AC run.', 'AC cable sizing'],
+      bill: ['Light bill analysis', 'What size plant does your bill need?', 'Light bill analysis']
+    };
+    const n = (k) => { const x = parseFloat(V[tool + '_' + k] ?? DEF[tool][k]); return isFinite(x) ? x : 0; };
+    const ch = (g) => C[tool + '_' + g] ?? 0;
+    const dv = (a, b) => (b > 0 ? a / b : 0);
+    const fm = (x, d) => (isFinite(x) ? x : 0).toLocaleString('en-IN', { maximumFractionDigits: d ?? 0 });
+    const fields = F[tool].map(([k, label, unit]) => ({
+      label, unit, val: V[tool + '_' + k] ?? String(DEF[tool][k]),
+      on: (e) => this.setState({ v: Object.assign({}, V, { [tool + '_' + k]: e.target.value }) })
+    }));
+    const chips = [];
+    CH[tool].forEach(([g, opts]) => opts.forEach((label, i) => {
+      const on = ch(g) === i;
+      chips.push({ label, sel: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'rgba(255,255,255,.06)', fg: on ? '#0B1F3A' : '#FFFFFF', bd: on ? '#FFFFFF' : 'rgba(255,255,255,.2)', pick: () => this.setState({ c: Object.assign({}, C, { [tool + '_' + g]: i }) }) });
+    }));
+    let head = {}, results = [], note = '', verdict = '', good = true, bars = [], rf = {};
+    if (tool === 'gen') {
+      const day = n('kwp') * n('psh') * n('pr') / 100, yr = day * 365;
+      let life = 0; for (let y = 0; y < 25; y++) life += yr * Math.pow(1 - n('deg') / 100, y);
+      head = { label: 'ANNUAL GENERATION', val: fm(yr), unit: 'kWh / year' };
+      results = [{ label: 'Daily average', val: fm(day) + ' kWh' }, { label: 'Monthly average', val: fm(yr / 12) + ' kWh' }, { label: 'Specific yield', val: fm(dv(yr, n('kwp'))) + ' kWh/kWp' }, { label: '25-year generation', val: fm(life / 1000) + ' MWh' }, { label: 'CO₂ avoided per year (≈0.71 kg/kWh)', val: fm(yr * 0.71 / 1000, 1) + ' t' }];
+      const sh = [8.5, 8.6, 9.6, 9.6, 9.6, 7.9, 6.3, 6.3, 7.6, 8.9, 8.6, 8.5], mx = 9.6;
+      bars = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'].map((m, i) => ({ m, h: Math.round(sh[i] / mx * 96) + 'px' }));
+      note = 'Energy = kWp × peak sun hours × PR. About 5.5 h/day suits much of Gujarat; use your site value.';
+    } else if (tool === 'dc' || tool === 'ac') {
+      const rho = ch('mat') === 1 ? 0.034 : 0.021;
+      const ph3 = tool === 'ac' && ch('ph') === 0;
+      const I = tool === 'dc' ? n('i') : dv(n('kw') * 1000, (ph3 ? 1.732 : 1) * n('v') * n('pf'));
+      const k = ph3 ? 1.732 : 2;
+      const vdOf = (s) => dv(k * I * n('len') * rho, s);
+      const vd = vdOf(n('size')), pct = dv(vd, n('v')) * 100;
+      const sizes = tool === 'dc' ? [2.5, 4, 6, 10, 16, 25, 35, 50] : [4, 6, 10, 16, 25, 35, 50, 70, 95, 120, 150, 185, 240, 300, 400];
+      const rec = sizes.find((s) => dv(vdOf(s), n('v')) * 100 <= n('lim'));
+      const loss = tool === 'dc' ? vd * I : dv((ph3 ? 3 : 2) * I * I * rho * n('len'), n('size'));
+      good = pct <= n('lim');
+      verdict = good ? '✓ WITHIN ' + n('lim') + '% LIMIT' : '⚠ ABOVE ' + n('lim') + '% LIMIT — INCREASE SIZE';
+      head = { label: 'VOLTAGE DROP', val: fm(pct, 2), unit: '%' };
+      results = [{ label: 'Current', val: fm(I, 1) + ' A' }, { label: 'Voltage drop', val: fm(vd, 2) + ' V' }, { label: 'Power loss in cable', val: fm(loss) + ' W' }, { label: 'Smallest size within limit', val: rec ? rec + ' mm²' : 'Above ' + sizes[sizes.length - 1] + ' mm² — use parallel runs' }];
+      note = 'Resistance at 70 °C (Cu 0.021, Al 0.034 Ω·mm²/m). ' + (tool === 'dc' ? 'Check ampacity and derating separately.' : 'Reactance, derating and short-circuit checks are not included.');
+    } else if (tool === 'bill') {
+      const su = n('units') * n('off') / 100, kwp = dv(su, 30 * n('psh') * n('pr') / 100);
+      const save = su * n('tariff'), capex = kwp * n('cost');
+      head = { label: 'RECOMMENDED PLANT SIZE', val: fm(kwp, 1), unit: 'kWp' };
+      results = [{ label: 'Current monthly bill (energy)', val: '₹ ' + fm(n('units') * n('tariff')) }, { label: 'Monthly saving', val: '₹ ' + fm(save) }, { label: 'Yearly saving', val: '₹ ' + fm(save * 12) }, { label: 'Shade-free roof needed (≈9 m²/kWp)', val: fm(kwp * 9) + ' m²' }, { label: 'Estimated system cost', val: '₹ ' + fm(capex) }, { label: 'Simple payback', val: fm(dv(capex, save * 12), 1) + ' years' }];
+      note = 'Excludes fixed charges, subsidy, net-metering rules and tariff escalation. Edit the installed cost to match your quote.';
+    } else {
+      const land = ch('or') === 1, mAlong = land ? n('ml') : n('mw'), mDeep = land ? n('mw') : n('ml');
+      const uL = Math.max(0, n('len') - 2 * n('set')), uW = Math.max(0, n('wid') - 2 * n('set'));
+      const cols = Math.max(0, Math.floor(dv(uL + 0.02, mAlong + 0.02))), rows = Math.max(0, Math.floor(dv(uW + n('gap'), mDeep + n('gap'))));
+      const cnt = cols * rows, kwp = cnt * n('wp') / 1000;
+      const s = Math.min(dv(560, n('len')), dv(360, n('wid'))) || 0;
+      const x0 = 20 + (560 - n('len') * s) / 2, y0 = 20 + (360 - n('wid') * s) / 2;
+      let d = '';
+      if (cnt > 0 && cnt <= 6000) for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) d += 'M' + (x0 + (n('set') + c * (mAlong + 0.02)) * s).toFixed(1) + ' ' + (y0 + (n('set') + r * (mDeep + n('gap'))) * s).toFixed(1) + 'h' + (mAlong * s).toFixed(1) + 'v' + (mDeep * s).toFixed(1) + 'h-' + (mAlong * s).toFixed(1) + 'z';
+      rf = { x: x0, y: y0, w: n('len') * s, h: n('wid') * s, ux: x0 + n('set') * s, uy: y0 + n('set') * s, uw: uL * s, uh: uW * s, d };
+      head = { label: 'ROOF CAPACITY', val: fm(kwp, 1), unit: 'kWp' };
+      results = [{ label: 'Modules', val: fm(cnt) }, { label: 'Layout', val: rows + ' rows × ' + cols + ' modules' }, { label: 'Usable area after setback', val: fm(uL * uW) + ' m²' }, { label: 'Roof area', val: fm(n('len') * n('wid')) + ' m²' }];
+      note = 'Flat rectangular roof, no obstacles or shadow study. Set the row gap from your tilt and shading rule.';
+    }
+    const tabs = ['roof', 'gen', 'dc', 'ac', 'bill'].map((k) => ({
+      label: META[k][2], sel: k === tool ? 'true' : 'false', bg: k === tool ? '#F16623' : 'rgba(255,255,255,.06)', fg: k === tool ? '#0B1F3A' : '#FFFFFF', bd: k === tool ? '#F16623' : 'rgba(255,255,255,.2)',
+      pick: () => this.setState({ tool: k })
+    }));
+    return {
+      tabs, title: META[tool][0], sub: META[tool][1], fields, chips, note, head, results,
+      hasVerdict: !!verdict, verdict, vBg: good ? 'rgba(123,228,149,.16)' : 'rgba(255,122,107,.18)', vFg: good ? '#7BE495' : '#FF9B8F',
+      showBars: tool === 'gen', bars, showRoof: tool === 'roof', rf
+    };
+  }
+}
+</script>
+<script src="/assets/preact.min.js"></script>
+<script src="/assets/dc.js"></script>
+</body>
+</html>
